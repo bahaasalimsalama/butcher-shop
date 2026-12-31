@@ -1,0 +1,57 @@
+services:
+  db:
+    image: postgres:19
+    container_name: butcher-db-dev
+    restart: always
+    environment:
+      POSTGRES_USER: butcher_user
+      POSTGRES_PASSWORD: butcher_password
+      POSTGRES_DB: butcher_db
+    volumes:
+      - postgres_data_dev:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  server:
+    build: ./server
+    container_name: butcher-server-dev
+    environment:
+      - PORT=5000
+      - DB_HOST=db
+      - DB_USER=butcher_user
+      - DB_PASSWORD=butcher_password
+      - DB_NAME=butcher_db
+    depends_on:
+      - db
+    volumes:
+      - ./server:/app
+      - /app/node_modules
+    ports:
+      - "5000:5000"
+
+  store:
+    build: ./store
+    container_name: butcher-store-dev
+    environment:
+      - VITE_API_URL=http://localhost:5000
+    volumes:
+      - ./store:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+
+  admin:
+    build: ./admin
+    container_name: butcher-admin-dev
+    environment:
+      - VITE_API_URL=http://localhost:5000
+    volumes:
+      - ./admin:/app
+      - /app/node_modules
+    ports:
+      - "5174:5173"
+    depends_on:
+      - server
+
+volumes:
+  postgres_data_dev:
