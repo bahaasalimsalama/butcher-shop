@@ -1,4 +1,4 @@
-# Butcher Shop (بوتشر شوب) 🥩
+# Bilia Butcher Shop (بيلية - بوتشر شوب) 🥩
 
 A modern, full-stack e-commerce solution for a butcher shop, featuring a customer store, an administrative dashboard, and a robust back-end with AI integration.
 
@@ -6,7 +6,7 @@ A modern, full-stack e-commerce solution for a butcher shop, featuring a custome
 
 This project is built with a microservices-inspired architecture, containerized with Docker for easy deployment and scalability.
 
-- **Store**: Customer-facing React application.
+- **Store (Bilia)**: Customer-facing React application named 'Bilia' (بيلية).
 - **Admin**: Internal management dashboard for products and orders.
 - **Server**: Node.js Express API handling business logic and database interactions.
 - **Database**: PostgreSQL 19 for reliable data storage.
